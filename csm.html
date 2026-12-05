@@ -658,7 +658,7 @@ function vGerFam(k){
  return `<div class="crumb"><a href="#inicio">Início</a> / <a href="#geradores">Geração de energia</a> / ${f.t}</div><div class="hero"><h1>Geradores ${L?f.t:f.t.startsWith("Até")?"até "+f.t.slice(4):"de "+f.t}</h1><p>${ps.length} ${ps.length>1?"modelos":"modelo"}. ${esc(f.d)}.</p></div>
  ${L?`<div class="chiprow"><b>Energia:</b>${ch("e","m127","127 V")}${ch("e","m220","220 V")}${ch("e","tri","Trifásico")}</div>`:`<div class="chiprow"><b>Combustível:</b>${ch("c","Gasolina","Gasolina")}${ch("c","Diesel","Diesel")}</div>
  <div class="chiprow"><b>Energia:</b>${ch("e","m127","127 V")}${ch("e","m220","220 V")}${ch("e","tri","Trifásico")}<b style="margin-left:8px">Uso:</b>${ch("r","1","Para alugar (linha Rental)")}</div>`}
- <div class="famt"><table><tr><th>Modelo</th><th>Nominal</th><th>Máxima</th><th>Combustível</th><th>Energia</th><th>Partida</th><th>Autonomia</th><th>Peso</th></tr>
+ <div class="famt"><table><tr><th>Modelo</th><th>Nominal</th><th>Máxima</th><th>Combustível</th><th>Tensão</th><th>Partida</th><th>Autonomia</th><th>Peso</th></tr>
  ${ps.map(p=>{const g=p.g,v=vMain(g);return `<tr class="${gfit(g)?"":"dim"}"><td><a href="#p-${p.id}" style="color:var(--navy);font-weight:700">${esc(g.nome)}</a></td><td>${kv(g.kvaNom)} kVA</td><td>${kv(g.kvaMax)} kVA</td><td>${esc(g.comb.replace(" (2 tempos)"," 2T"))}</td><td>${gFace(g)}</td><td>${esc(v.partida)}</td><td>${v.auton?kv(v.auton)+" h":"-"}</td><td>${v.peso?kv(v.peso)+" kg":"-"}</td></tr>`}).join("")}</table></div>
  <div class="grid">${vis.map(gcard).join("")||"<p>Nenhum modelo nessa faixa com essa combinação.</p>"}</div>
  <p class="fonte">Catálogo CSM 2026, pp. 56-70. Autonomia e peso da primeira versão de cada modelo.</p>
@@ -726,7 +726,7 @@ function vCalc(){
  return `<div class="crumb"><a href="#inicio">Início</a> / <a href="#geradores">Geração de energia</a> / Configurador Daxton</div>
  <div class="hero"><span class="pill">Configurador Daxton</span><h1>Dimensionar gerador</h1><p>Toque no que vai ligar ao mesmo tempo. O gerador indicado aparece na hora.</p></div>
  <div class="calcw"><div>
- <div class="cstep"><b class="sth"><i>1</i>Qual a energia dos equipamentos?</b><div class="chiprow">${SYS_OPTS.map(o=>ch(C.sys,o.k,o.lbl,"cSys")).join("")}</div></div>
+ <div class="cstep"><b class="sth"><i>1</i>Qual a tensão dos equipamentos?</b><div class="chiprow">${SYS_OPTS.map(o=>ch(C.sys,o.k,o.lbl,"cSys")).join("")}</div></div>
  <div class="cstep"><b class="sth"><i>2</i>O que vai ligar ao mesmo tempo?</b>
  ${(()=>{const row=e=>{const q=C.q[e.id]||0;return `<div class="eq ${q?"on":""}" onclick="cRow(event,'${e.id}',${q})">${EQIMG[e.id]?`<img src="${IMG[EQIMG[e.id]]}" alt="">`:`<span class="eqi">⚡</span>`}<div class="eqt"><b>${esc(e.nome)}</b><span>${eqLabel(e)}</span></div>${q?`<span class="stp"><button class="mn" aria-label="Tirar um" onclick="cQ('${e.id}',-1)">−</button><b>${q}</b><button class="pl" aria-label="Pôr mais um" onclick="cQ('${e.id}',1)">+</button></span>`:`<button class="addq" aria-label="Adicionar ${esc(e.nome)}" onclick="cQ('${e.id}',1)">+<em> Adicionar</em></button>`}</div>`};
  const top=TOP.map(eqById).filter(e=>eqVar(e));const rest=GD.E.filter(e=>eqVar(e)&&!TOP.includes(e.id));
@@ -769,7 +769,7 @@ function calcResult(){
 function calcBar(){const b=document.getElementById("calcbar");if(!b)return;if(cur!=="calc"||!lastCalc||!lastCalc.r||!calc().L.length){b.classList.remove("on");return}
  const g=lastCalc.r.rec.g;b.innerHTML=`<div><small>Indicado</small><b>${esc(g.nome)} · ${kv(g.kvaNom)} kVA</b></div><button class="btn y" onclick="document.getElementById('cres').scrollIntoView({behavior:'smooth'})">Ver</button>`;b.classList.add("on")}
 function calcAdd(id,vi){const c=lastCalc.c;addCart(id,vi,1);const it=cart.find(x=>x.id===id&&x.c===BY[id].vars[vi][1]);if(it){it.obs="Para ligar: "+c.L.map(l=>`${l.qty}x ${l.nome}`).join(", ");save()}openCart()}
-function calcWa(){const c=calc();const msg=`Olá, Daxton. Preciso de um gerador para ligar: ${c.L.map(l=>`${l.qty}x ${l.nome}`).join(", ")}. Energia: ${sysOpt().lbl}.`;track("calc_sem_resultado");const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function calcWa(){const c=calc();const msg=`Olá, Daxton. Preciso de um gerador para ligar: ${c.L.map(l=>`${l.qty}x ${l.nome}`).join(", ")}. Tensão: ${sysOpt().lbl}.`;track("calc_sem_resultado");const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 
 /* ===== HUB e busca ===== */
 function vHub(){
