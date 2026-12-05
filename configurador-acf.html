@@ -589,7 +589,6 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
         <div class="bbname">Carlos Sguario</div>
         <div class="bbline"><span>WhatsApp</span> +55 47 99964-0526</div>
         <div class="bbline"><span>Bonfiglioli</span> sguario@bonfiglioli.com</div>
-        <div class="bbline"><span>Daxton</span> carlos@daxton.com.br</div>
       </div>
     </div>
   </div>
@@ -637,6 +636,8 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 .mgrid{display:grid;grid-template-columns:1.3fr 1fr 2.2fr;gap:10px}
 .mgrid select{width:100%}
 @media (max-width:640px){.modos2,.mgrid{grid-template-columns:1fr}}
+@media (max-width:700px){.tblwrap table th:first-child,.tblwrap table td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);white-space:nowrap;box-shadow:1px 0 0 var(--line)}.tblwrap table th:first-child{z-index:2}.tbl-hint{display:block!important}}
+.tbl-hint{display:none;font-size:12.5px;color:#5b6b7f;margin:6px 2px}
 </style>
 <header class="top">
   <div class="wrap">
@@ -736,7 +737,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
     <div class="alt-h"><h3>Melhor opção por tipo</h3><p>O menor modelo que atende em cada tipo de redutor. Escolha pelo espaço de instalação e pela geometria da máquina: clique em um cartão para ver os candidatos daquele tipo e a ficha.</p></div>
     <div class="alt-grid" id="bestgrid"></div>
   </div>
-  <div class="tblwrap"><table id="tbl">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="tbl">
     <thead><tr>
       <th>Modelo</th><th class="n">i</th><th class="n">n₂</th><th class="n">desvio</th><th class="n">M<sub>n2</sub></th><th class="n">M<sub>r2</sub></th><th class="n" title="Fator de serviço exigido pelo regime (gráfico A4)">f<sub>S</sub> exigido</th><th class="n" title="Fator de serviço real: Mn2 ÷ Mr2">f<sub>S</sub> real</th><th class="n" title="Carga radial admissível no eixo de saída">R<sub>n2</sub> — N</th><th>torque</th><th>térmica</th><th title="Flange IEC de entrada da carcaça do motor">flange</th>
     </tr></thead>

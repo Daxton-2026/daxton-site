@@ -74,6 +74,7 @@ img{max-width:100%}
 .mgrid select{width:100%}
 body[data-entr="mod"] .hide-mod{display:none!important}
 @media (max-width:640px){.modos2,.mgrid{grid-template-columns:1fr}}
+.need{margin:18px 0 14px;background:#fff8e6;border:1px solid #f3d27a;border-radius:10px;padding:12px 16px;font-size:14.5px;line-height:1.5}.need b{color:#003869}.need ul{margin:6px 0 4px;padding-left:20px}.need li{margin:2px 0}.need .nh{font-weight:800;color:#003869;font-size:15px}.need a{color:#003869;font-weight:700}
 </style>
 <style>
 :root{
@@ -568,6 +569,8 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
   .sum-btn{margin-top:9px;padding:9px 14px}
   .sum-f{margin:8px 0 0;font-size:10.5px;line-height:1.35}
 }
+@media (max-width:700px){.tblwrap table th:first-child,.tblwrap table td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);white-space:nowrap;box-shadow:1px 0 0 var(--line)}.tblwrap table th:first-child{z-index:2}.tbl-hint{display:block!important}}
+.tbl-hint{display:none;font-size:12.5px;color:#5b6b7f;margin:6px 2px}
 </style>
 </head>
 <body>
@@ -589,7 +592,6 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
         <div class="bbname">Carlos Sguario</div>
         <div class="bbline"><span>WhatsApp</span> +55 47 99964-0526</div>
         <div class="bbline"><span>Bonfiglioli</span> sguario@bonfiglioli.com</div>
-        <div class="bbline"><span>Daxton</span> carlos@daxton.com.br</div>
       </div>
     </div>
   </div>
@@ -604,7 +606,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
       <div>
         <div class="eyebrow">Bonfiglioli série 300M · catálogo R4_1</div>
         <h1>Configurador 300M</h1>
-        <div class="lead">Dimensione o redutor de uma ponte rolante, talha ou pórtico a partir da carga, da velocidade e da classe de utilização. A página percorre as 1.210 linhas dos rating charts, aplica o Método C e mostra os tamanhos que atendem, com cada verificação marcada uma a uma.</div>
+        <div class="lead" id="lead" data-elev="Dimensione o redutor de uma ponte rolante, talha ou pórtico a partir da carga, da velocidade e da classe de utilização. A página percorre as 1.210 linhas dos rating charts, aplica o Método C e mostra os tamanhos que atendem, com cada verificação marcada uma a uma.">Dimensione o redutor de uma ponte rolante, talha ou pórtico a partir da carga, da velocidade e da classe de utilização. A página percorre as 1.210 linhas dos rating charts, aplica o Método C e mostra os tamanhos que atendem, com cada verificação marcada uma a uma.</div>
       </div>
       <div class="plate"><b>Cap. 25.7 e 25.8</b><b>1.210 combinações</b><b>20 tamanhos · L e R</b><b>Preparado pela Daxton</b></div>
     </div>
@@ -627,6 +629,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 
 <main class="wrap">
 
+<div class="need" id="need"></div>
 <div class="welcome">
   <div class="wtxt">
     <h2>Como usar</h2>
@@ -787,7 +790,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
     <h2>Candidatos</h2>
     <p>Só aparecem os redutores que atendem, do menor tamanho para o maior. Clique em qualquer linha para ver a ficha completa. As colunas de verificação vêm do capítulo 14.5.</p>
   </div>
-  <div class="tblwrap"><table id="tbl">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="tbl">
     <thead><tr>
       <th>Tamanho</th><th class="n">i</th><th class="n">n₂</th><th class="n">desvio</th>
       <th class="n">coluna n₂·h</th><th class="n">M<sub>n2</sub></th><th class="n">M<sub>c2</sub></th><th class="n" title="Fator de serviço exigido (tabela A4) — o que o catálogo pede para a aplicação">f<sub>S</sub>' exigido</th><th class="n" title="Fator de serviço real do redutor: M n2 ÷ torque de seleção. Tem de ser ≥ f S' exigido. Em elevação, embaixo, o mesmo fator sobre o torque só da carga.">f<sub>S</sub> real</th>
@@ -834,7 +837,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
   </div>
 
   <h3 style="font-size:19px;margin-bottom:10px">Classe de utilização &rarr; horas de vida <span class="mono" style="font-size:15px;color:var(--accent)">h</span></h3>
-  <div class="tblwrap"><table id="tclas">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="tclas">
     <thead><tr><th>Classe</th><th class="n">T0</th><th class="n">T1</th><th class="n">T2</th><th class="n">T3</th><th class="n">T4</th><th class="n">T5</th><th class="n">T6</th><th class="n">T7</th><th class="n">T8</th></tr></thead>
     <tbody><tr><th>Duração total de uso · h</th>
       <td class="n" id="tc-0">200</td><td class="n" id="tc-1">400</td><td class="n" id="tc-2">800</td><td class="n" id="tc-3">1.600</td>
@@ -846,7 +849,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
   <p class="cap" id="tccap">Classificação de mecanismos da NBR 8400. Em ponte rolante e pórtico é ela que define o <b>h</b> — não chute a vida útil, a classe do mecanismo já a fixa. Confirme contra a tabela da norma na revisão vigente.</p>
 
   <h3 style="font-size:19px;margin:26px 0 10px">Tabela A4 — fator de serviço <span class="mono" style="font-size:15px;color:var(--accent)">f<sub>S</sub>'</span></h3>
-  <div class="tblwrap"><table id="ta4">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="ta4">
     <thead><tr>
       <th>Tipo de carga</th><th>Partidas/hora</th>
       <th class="n">≤ 5.000 h<br><span class="sub2">h &lt; 4/dia</span></th>
@@ -860,7 +863,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
   <p class="cap">Capítulo 12 do catálogo. <b>Acima de 100 partidas/hora a tabela termina</b> — não extrapole, leve ao Serviço Técnico. E se o ciclo tiver cargas muito diferentes, o catálogo oferece caminho melhor: torque equivalente ponderado à quarta potência, equação 23.</p>
 
   <h3 style="font-size:19px;margin:26px 0 10px">Tabela A3 — rendimento <span class="mono" style="font-size:15px;color:var(--accent)">η</span></h3>
-  <div class="tblwrap"><table id="ta3">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="ta3">
     <thead><tr><th>Nº de reduções</th><th class="n">Planetário</th><th class="n">Combinado com sem-fim</th><th class="n">Combinado com angular</th></tr></thead>
     <tbody>
       <tr id="a3-1"><th>1</th><td class="n">0,97</td><td class="n dim">—</td><td class="n dim">—</td></tr>
@@ -979,7 +982,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
       <h4>Os dois últimos blocos são os mais esquecidos — e os que mais voltam da fábrica</h4>
       <p><b>Posição de montagem</b> (cap. 24). O catálogo é explícito: <i>a designação só está completa quando a posição de montagem também é especificada</i>. Ela define a quantidade de óleo e por qual bujão se enche e se drena. Coaxiais: <b>A, E, F, G</b> horizontais e <b>O, Q, T, V</b> verticais. Ortogonais: <b>B, I, J, M, P, R, U, W</b>, cada uma com variantes de 0 a 3 — daí sair um <span class="mono">B1</span>. Tamanhos 323 a 325 nas posições O e T vão para o Serviço Técnico.</p>
       <p><b>Proteção de superfície</b> (cap. 23.1). Sem pedido específico o redutor sai em <b>classe C2</b> — só primer antioxidante cinza RAL 7042, e as superfícies de acoplamento sem pintura nenhuma.</p>
-      <div class="tblwrap" style="margin:10px 0"><table>
+      <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap" style="margin:10px 0"><table>
         <thead><tr><th>Classe</th><th>Ambiente típico</th><th class="n">Temp. máx. de superfície</th></tr></thead>
         <tbody>
           <tr><th>C2 <span class="pill">padrão</span></th><td>Só primer. Sem proteção adicional.</td><td class="n">—</td></tr>
@@ -1071,7 +1074,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
       <p>A seleção pelo Método C garante torque e vida. Não garante o resto — e é no resto que a maioria das falhas de campo nasce.</p>
     </div>
 
-    <div class="tblwrap">
+    <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap">
       <table>
         <thead><tr><th style="width:210px">Verificação</th><th>O que checar</th></tr></thead>
         <tbody>
@@ -1172,7 +1175,6 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
       <div class="crole">Daxton · Representante Bonfiglioli</div>
       <div class="cline"><b>WhatsApp</b> +55 47 99964-0526</div>
       <div class="cline"><b>Bonfiglioli</b> sguario@bonfiglioli.com</div>
-      <div class="cline"><b>Daxton</b> carlos@daxton.com.br</div>
       <div class="cline"><b>Site</b> daxton.com.br</div>
     </div>
   </div>
@@ -1995,6 +1997,7 @@ function ficha(){
   L.push(pad('Torque de selecao     Mr2',fmt(x.Mr,0)+' Nm'));
   L.push(pad("Fator de serviço      fS'",fmt(q.fs.v,2)));
   L.push(pad('Torque de cálculo     Mc2',fmt(x.Mc,0)+' Nm'));
+  if(Math.abs(x.dev)>=0.005&&isFinite(q.n2req)&&q.n2req>0) L.push('   Difere do Mc2 do quadro "Requisito calculado", que usa a rotacao pedida ('+fmt(q.n2req,2)+' rpm'+(isFinite(q.n1)&&q.n1>0?', i = '+fmt(q.n1/q.n2req,1):'')+'). Este redutor tem i = '+fmt(x.i,x.i%1?1:0)+' e gira '+(x.dev>=0?'+':'')+fmt(x.dev*100,1)+'% '+(x.dev>=0?'mais rapido':'mais devagar')+' na saida; com a mesma potencia, o torque '+(x.dev>=0?'cai':'sobe')+' na mesma proporcao. O valor que vale para a escolha e este.');
   L.push(pad('Fator de vida         Fh2',fmt(x.F,0)+'  -> coluna n2h '+fmt(x.col,0)));
   L.push(pad('Torque de pico        Mp2',fmt(x.Mp,0)+' Nm'));
   if(modo==='elev'&&q.Pm>0&&q.fsm>1) L.push(pad('Fator de serviço do motor', fmt(q.fsm,2)+'  -> '+fmt(q.Pm*q.fsm,2)+' kW disponíveis na seleção'));
@@ -2116,6 +2119,10 @@ function setModo(m){
   var g=(m==='ger');
   $('ctit').textContent=g?'Planetários 300 M — potência e redução':'Elevação — tambor de cabo';
   $('csub').textContent=g?'Os valores iniciais são um exemplo de triturador de 75 kW. Altere qualquer campo.':'Os valores iniciais são um exemplo de carro guincho de 20 t. Altere qualquer campo.';
+  $('need').innerHTML=g
+    ? '<div class="nh">Em linguagem simples: o que você precisa saber antes de começar</div><ul><li><b>Potência do motor</b> (kW) e quantos <b>polos</b> ele tem (está na plaqueta).</li><li><b>Quanto o redutor precisa reduzir</b>: a relação (ex.: 1:120) ou a rotação que a máquina precisa na saída (rpm).</li><li><b>Por quantas horas</b> ele deve durar (vida útil) e se a carga é <b>uniforme ou com trancos</b>, e quantas partidas por hora.</li></ul>O resultado é o menor redutor 300M que aguenta a aplicação, com folha de dados para pedir cotação. Não tem algum dado? <a href="https://wa.me/5547999640526?text='+encodeURIComponent('Olá, Daxton. Estou no configurador 300M e preciso de ajuda com os dados da minha aplicação.')+'" target="_blank" rel="noopener">Fale com a Daxton no WhatsApp</a>.'
+    : '<div class="nh">Em linguagem simples: o que você precisa saber antes de começar</div><ul><li><b>Quanto vai içar</b> (t ou kg) e a <b>velocidade de elevação</b> (m/min).</li><li><b>Diâmetro do tambor</b> e como o cabo passa (ramais e polias).</li><li><b>Classe de utilização T</b>: quanto a ponte trabalha por dia. Se não souber, use a tabela de apoio.</li></ul>O resultado é o menor redutor 300M que atende, com folha de dados para pedir cotação. Não tem algum dado? <a href="https://wa.me/5547999640526?text='+encodeURIComponent('Olá, Daxton. Estou no configurador 300M (elevação) e preciso de ajuda com os dados.')+'" target="_blank" rel="noopener">Fale com a Daxton no WhatsApp</a>.';
+  $('lead').textContent=g?'Dimensione o redutor planetário de uma máquina a partir da potência do motor, da redução e da vida útil. A página percorre as 1.210 linhas dos rating charts do catálogo e indica o menor tamanho que atende.':$('lead').getAttribute('data-elev');
   $('st1').textContent=g?'Preencha potência, redução e vida útil':'Preencha carga, velocidade e classe T';
   $('ent-p').textContent=g
     ? 'O torque parte da potência do motor e da redução (ou da rotação de saída). A ferramenta lê o fator de serviço na tabela A4 e devolve o menor redutor da série 300M que atende.'

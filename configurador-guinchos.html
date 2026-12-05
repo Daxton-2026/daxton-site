@@ -444,6 +444,8 @@ tr.usedrow td:last-child{box-shadow:inset 0 2px 0 var(--accent),inset 0 -2px 0 v
 h3.sub{font-size:21px;font-weight:600;margin:26px 0 8px;text-transform:uppercase}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 @media (max-width:640px){table.cg td.lab,table.cg th.lab{min-width:160px;max-width:170px}table.cg thead th.cs{min-width:140px}}
+@media (max-width:700px){.tblwrap table th:first-child,.tblwrap table td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);white-space:nowrap;box-shadow:1px 0 0 var(--line)}.tblwrap table th:first-child{z-index:2}.tbl-hint{display:block!important}}
+.tbl-hint{display:none;font-size:12.5px;color:#5b6b7f;margin:6px 2px}
 </style>
 </head>
 <body>
@@ -465,7 +467,6 @@ h3.sub{font-size:21px;font-weight:600;margin:26px 0 8px;text-transform:uppercase
         <div class="bbname">Carlos Sguario</div>
         <div class="bbline"><span>WhatsApp</span> +55 47 99964-0526</div>
         <div class="bbline"><span>Bonfiglioli</span> sguario@bonfiglioli.com</div>
-        <div class="bbline"><span>Daxton</span> carlos@daxton.com.br</div>
       </div>
     </div>
   </div>
@@ -594,7 +595,7 @@ h3.sub{font-size:21px;font-weight:600;margin:26px 0 8px;text-transform:uppercase
     <h2 id="cabo-title">Camadas de cabo</h2>
     <p id="cabo-desc">Cada camada tem diâmetro maior que a anterior: com o mesmo torque, a <b>tração cai</b> e a <b>velocidade sobe</b> camada a camada.</p>
   </div>
-  <div class="tblwrap"><table id="tbc">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="tbc">
     <thead><tr>
       <th class="n">Camada</th><th class="n">Ø primitivo mm</th><th class="n" id="th-cab">Cabo na camada m</th><th class="n">Acumulado m</th>
       <th class="n">Tração disponível kgf</th><th class="n">Vel. do cabo m/min</th><th class="n">Vel. elevação m/min</th>
@@ -611,7 +612,7 @@ h3.sub{font-size:21px;font-weight:600;margin:26px 0 8px;text-transform:uppercase
     <h2>Candidatos da série 300</h2>
     <p>Ordenados pelo menor tamanho que passa em tudo. Clique em uma linha para trocar o redutor do caso ativo. As colunas de verificação seguem o capítulo 14.5 do catálogo.</p>
   </div>
-  <div class="tblwrap"><table id="tbl">
+  <span class="tbl-hint">Arraste a tabela para o lado para ver todas as colunas →</span><div class="tblwrap"><table id="tbl">
     <thead><tr>
       <th>Tamanho</th><th class="n">i</th><th class="n">n₂</th><th class="n">desvio</th>
       <th class="n">coluna n₂·h</th><th class="n">M<sub>n2</sub></th><th class="n">M<sub>c2</sub></th><th class="n">f<sub>S</sub></th>
@@ -782,7 +783,6 @@ P<sub>1</sub>  do motor ≤ P<sub>1</sub> máxima do catálogo · n<sub>1</sub> 
       <div class="crole">Daxton · Representante Bonfiglioli</div>
       <div class="cline"><b>WhatsApp</b> +55 47 99964-0526</div>
       <div class="cline"><b>Bonfiglioli</b> sguario@bonfiglioli.com</div>
-      <div class="cline"><b>Daxton</b> carlos@daxton.com.br</div>
       <div class="cline"><b>Site</b> daxton.com.br</div>
     </div>
   </div>

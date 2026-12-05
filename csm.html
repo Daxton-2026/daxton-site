@@ -146,6 +146,9 @@ th{color:var(--sec);font-weight:500;width:45%}
 .tile img{width:100%;aspect-ratio:1/1;object-fit:contain}
 .tile b{font-size:22px;color:var(--navy);line-height:1.1}.tile .m{font-size:13px;color:var(--sec);margin-bottom:8px}
 .card .bd>:last-child{margin-top:auto}
+.card .bd .cbtn+.add{margin-top:0}
+.bsec{color:var(--navy);font-size:19px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}.bsec span{background:#e8eef5;color:var(--navy);font-size:12.5px;border-radius:20px;padding:2px 9px}.bpecas{max-width:900px}
+@media(max-width:600px){.bpecas .prow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n a" "c a"}.bpecas .prow>div{grid-area:n}.bpecas .prow .pcod{grid-area:c;justify-self:start}.bpecas .prow .add{grid-area:a}}
 .smc>:last-child{margin-top:auto}
 .tile .go2{margin-top:auto;background:var(--amar);color:var(--navy);font-weight:700;border-radius:8px;padding:8px 10px;width:100%}
 .hero h1{color:var(--navy);font-size:26px;margin:6px 0 2px}.hero p{color:var(--sec);margin:0 0 6px}
@@ -350,7 +353,7 @@ h2.sec{font-size:22px;color:var(--navy);margin:28px 0 4px}p.subt{color:var(--sec
 <div class="nav"><div><a href="#inicio" data-n="inicio">Início</a><a href="#construcao" data-n="con">Construção civil</a><a href="#geradores" data-n="ger">Geração de energia</a><a href="#elevacao" data-n="ele">Elevação de cargas</a><a href="#pontes" data-n="pon">Pontes e pórticos</a><a href="#pecas" data-n="pec">Peças de reposição</a><a href="#calc" data-n="calc" class="navcta">Configurador de geradores</a></div></div>
 <div class="sub"><div><span>Representante CSM em Santa Catarina</span><a href="#revendas" class="sublink">Condições para revendas, locadoras e empresas →</a><span>Sem compra on-line: monte a lista e receba a proposta</span></div></div>
 <div class="wrap" id="app"></div>
-<footer class="dxf"><div><b>Daxton</b> · Representante CSM em Santa Catarina · <a href="https://www.daxton.com.br/">daxton.com.br</a> · <a href="https://wa.me/5547991029909" target="_blank" rel="noopener" onclick="track('whatsapp_click',{origem:'rodape'})">WhatsApp (47) 99102-9909</a></div><div class="dxs">Dados técnicos: Catálogo CSM 2026 e csmequipamentos.com.br. Sem venda on-line: condições comerciais sob consulta para CNPJ.</div></footer>
+<footer class="dxf"><div><b>Daxton</b> · Representante CSM em Santa Catarina · <a href="https://www.daxton.com.br/">daxton.com.br</a> · <a href="https://wa.me/5547991029909" target="_blank" rel="noopener" onclick="track('whatsapp_click',{origem:'rodape'})">WhatsApp (47) 99102-9909</a></div><div class="dxs">Daxton Ltda · CNPJ 12.253.659/0001-39 · Jaraguá do Sul/SC · Atendimento de segunda a sexta, das 8h às 18h · <a href="mailto:carlos@daxton.com.br" onclick="track('email_click',{origem:'rodape'});if(typeof gtag_report_conversion_lead==='function')gtag_report_conversion_lead()">carlos@daxton.com.br</a></div><div class="dxs">Dados técnicos: Catálogo CSM 2026 e csmequipamentos.com.br. Sem venda on-line: condições comerciais sob consulta para CNPJ.</div></footer>
 
 <div class="cmpbar" id="cmpbar"></div><div class="calcbar" id="calcbar"></div>
 <div class="overlay" id="ov" onclick="closeAll()"></div>
@@ -736,7 +739,7 @@ function vCalc(){
  </div><div class="cres" id="cres">${calcResult()}</div></div>
  <div class="engp eng"><b>Premissas do cálculo (a validar com a engenharia CSM)</b><br>Regime: carga até ${Math.round(PARAMS.fc*100)}% do kVA nominal. Partida: até ${PARAMS.kpart}× o kVA nominal. Corrente de partida: motor monofásico ${PARAMS.ip.ind1}×, trifásico ${PARAMS.ip.ind3}×, ferramenta ${PARAMS.ip.univ}×. Betoneira 400L mono usa a plaqueta e a partida medida do motor CSM de 2 cv (relatório N25026). Folga pedida: obra 15%, locação 25% (prefere linha Rental), eventual 5%.</div>`}
 function cSys(k){C.sys=k;go("calc",true)}function cUso(k){C.uso=k;go("calc",true)}function cComb(k){C.comb=k;go("calc",true)}
-function cRow(ev,id,q){if(!q&&ev.target.tagName!=='BUTTON')cQ(id,1)}
+function cRow(ev,id,q){if(!q&&!(ev.target.closest&&ev.target.closest('button')))cQ(id,1)}
 function cQ(id,d){C.q[id]=Math.max(0,Math.min(20,(C.q[id]||0)+d));if(!C.q[id])delete C.q[id];go("calc",true)}
 function cAdd(){const w=+document.getElementById("cw").value;if(!(w>0)){document.getElementById("cerr").textContent="Informe a potência em watts (está na plaqueta ou na caixa do equipamento).";return}
  C.cust.push({n:document.getElementById("cn").value.trim(),w,t:document.getElementById("ct").value});go("calc",true)}
@@ -786,7 +789,7 @@ function vBusca(){let q=S.q.trim().toLowerCase();const mk=q.match(/(\d+(?:[.,]\d
  const ml=q.match(/(\d+)\s*(l|litros)\b/);const ln=ml?+ml[1]:null;if(ml)q=q.replace(ml[0],"").trim();
  const l=Object.values(BY).filter(p=>{if(tk!==null&&!(p.e&&p.e.rows.some(r=>r.c===tk)&&(!q||(p.n+" "+p.e.short).toLowerCase().includes(q))))return false;if(tk!==null)return true;if(kn!==null)return p.g&&p.g.kvaNom>=kn*0.8&&p.g.kvaNom<=kn*1.2;if(ln!==null)return !p.g&&new RegExp("\\b"+ln+"l\\b","i").test(p.n);
   const s=(p.n+" "+p.vars.map(v=>v[0]+" "+v[1]).join(" ")+" "+(p.g?p.g.comb+" "+p.g.linha:(p.tag||""))).toLowerCase();return q.split(/\s+/).every(w=>s.includes(w))});
- return `<div class="crumb"><a href="#inicio">Início</a> / Busca</div><div class="hero"><h1>Resultados para "${esc(S.q)}"</h1><p>${l.length} ${l.length===1?"produto":"produtos"}</p></div><div class="grid">${l.map(p=>p.kind==="ger"?gcard(p):p.kind==="ele"?ecard(p,Math.max(0,tk!==null?p.e.rows.findIndex(r=>r.c===tk):0)):p.kind==="con"?ccard(p):p.kind==="pec"?`<div class="card"><div class="bd">${pRow(p)}</div></div>`:card(p)).join("")}</div>`}
+ return `<div class="crumb"><a href="#inicio">Início</a> / Busca</div><div class="hero"><h1>Resultados para "${esc(S.q)}"</h1><p>${l.length} ${l.length===1?"produto":"produtos"}</p></div>${(()=>{const eq=l.filter(p=>p.kind!=="pec"),pc=l.filter(p=>p.kind==="pec");return (eq.length?`${pc.length?`<h2 class="bsec">Equipamentos <span>${eq.length}</span></h2>`:""}<div class="grid">${eq.map(p=>p.kind==="ger"?gcard(p):p.kind==="ele"?ecard(p,Math.max(0,tk!==null?p.e.rows.findIndex(r=>r.c===tk):0)):p.kind==="con"?ccard(p):card(p)).join("")}</div>`:"")+(pc.length?`<h2 class="bsec">Peças de reposição <span>${pc.length}</span></h2><div class="bpecas">${pc.map(pRow).join("")}</div>`:"")})()}`}
 
 /* ===== ELEVACAO DE CARGA (Catalogo CSM 2026, pp. 77-87) ===== */
 const R5=(c,alt,cod,peso,esf,cor,dim)=>({c,alt,cod,peso,esf,cor,dim});

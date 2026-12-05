@@ -162,6 +162,7 @@ body.engm .eng{display:block}
 .hxb{flex-direction:column}.hxb a{min-width:0}
 .hxt{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;margin-top:20px}
 }
+.mails{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:4px}.mails .mail{display:flex;flex-direction:column;text-decoration:none}.mails .mail small{font-size:11.5px;opacity:.75;text-decoration:none;text-transform:uppercase;letter-spacing:.05em}
 </style>
 </head>
 <body>
@@ -251,15 +252,15 @@ body.engm .eng{display:block}
   <a href="#" onclick="return wa('bonfiglioli')">Motorredutores Bonfiglioli<span>Especificação e cotação</span></a>
   <a href="#" onclick="return wa('csm')">Equipamentos CSM<span>Obra, loja, locadora, peças</span></a>
  </div>
- <a class="mail" href="mailto:daxton@daxton.com.br" onclick="t('email');if(typeof gtag_report_conversion_lead==='function')gtag_report_conversion_lead()">daxton@daxton.com.br</a>
+ <div class="mails"><a class="mail" href="mailto:sguario@bonfiglioli.com" onclick="t('email',{assunto:'bonfiglioli'});if(typeof gtag_report_conversion_lead==='function')gtag_report_conversion_lead()"><small>E-mail Bonfiglioli</small><u>sguario@bonfiglioli.com</u></a><a class="mail" href="mailto:carlos@daxton.com.br" onclick="t('email',{assunto:'csm'});if(typeof gtag_report_conversion_lead==='function')gtag_report_conversion_lead()"><small>E-mail CSM</small><u>carlos@daxton.com.br</u></a></div>
 </div>
 </div>
-<footer>Daxton Ltda · Representação comercial técnica · CSM e Bonfiglioli em Santa Catarina · WhatsApp (47) 99102-9909</footer>
+<footer>Daxton Ltda · Representação comercial técnica · Bonfiglioli e CSM em Santa Catarina e Curitiba<br>CNPJ 12.253.659/0001-39 · Jaraguá do Sul/SC · Atendimento de segunda a sexta, das 8h às 18h<br>Bonfiglioli: WhatsApp (47) 99964-0526 · sguario@bonfiglioli.com<br>CSM: WhatsApp (47) 99102-9909 · carlos@daxton.com.br</footer>
 <script>
 window.dataLayer=window.dataLayer||[];
 function t(ev,o){window.dataLayer.push(Object.assign({event:ev},o||{}))}
 const MSG={csm:"Olá, Daxton. Quero falar sobre equipamentos CSM.",bonfiglioli:"Olá, Daxton. Quero falar sobre redutores e motorredutores Bonfiglioli.",inversores:"Olá, Daxton. Quero falar sobre inversores de frequência Bonfiglioli para a minha aplicação."};
-function wa(k){t("contato_whatsapp",{assunto:k});if(typeof gtag==="function"){try{gtag("event","conversion",{send_to:"AW-17062055869/YnaVCL78v8QaEL2f6cc_"})}catch(e){}}window.open("https://wa.me/5547991029909?text="+encodeURIComponent(MSG[k]),"_blank","noopener");return false}
+function wa(k){t("contato_whatsapp",{assunto:k});if(typeof gtag==="function"){try{gtag("event","conversion",{send_to:"AW-17062055869/YnaVCL78v8QaEL2f6cc_"})}catch(e){}}const n=(k==="csm")?"5547991029909":"5547999640526";window.open("https://wa.me/"+n+"?text="+encodeURIComponent(MSG[k]),"_blank","noopener");return false}
 if(/[?&#]eng/.test(location.href))document.body.classList.add("engm");
 </script>
 </body>
