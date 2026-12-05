@@ -201,6 +201,9 @@ th{color:var(--sec);font-weight:500;width:45%}
 .calcbig{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:16px 18px;margin:6px 0 16px}
 .calcbig .ic{font-size:30px}.calcbig b{display:block;font-size:18px}.calcbig span span{font-size:14px;opacity:.9}.calcbig .arr{margin-left:auto;font-size:26px;color:var(--amar)}
 .calcw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.pway{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}.pw{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:start;align-content:start;background:#fff;border:1px solid var(--lin);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--txt)}.pw:hover{border-color:var(--navy);box-shadow:0 4px 14px rgba(0,40,80,.1)}.pw .pwn{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--amar);display:flex;align-items:center;justify-content:center;font-weight:800}.pw b{color:var(--navy);font-size:15px}.pw span:last-child{font-size:13px;color:var(--sec)}
+#pc_in{width:100%;box-sizing:border-box;border:1px solid #c5ccd5;border-radius:8px;padding:10px;font:inherit;font-size:15px;resize:vertical}.pc-act{margin-top:8px}.pc-act .btn{width:auto}.pc-ok{margin-top:10px;background:#e7f5ee;border-radius:8px;padding:10px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pc-ok .btn{width:auto;padding:6px 12px}
+@media(max-width:700px){.pway{grid-template-columns:1fr}}
 .cstep{background:#fff;border:1px solid var(--lin);border-radius:12px;padding:12px 14px;margin-bottom:12px}.cstep>b{color:var(--navy);font-size:16px}
 .ccat{font-size:13px;font-weight:700;color:var(--sec);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.3px}
 .eqs{display:grid;gap:8px}
@@ -1513,6 +1516,18 @@ const PG=[
 const PEC=[];PG.forEach(g=>g.l.forEach(([n,ap,cod])=>{const id="pc"+cod;if(BY[id])return;const o={id,kind:"pec",n:n,ap,cod,g:g.k,img:g.img,vars:[[ap,cod]],tag:"peça reposição "+g.t+" "+ap};BY[id]=o;PEC.push(o)}));
 const CONS=["lixa225","lixa180","decacc","haste","discocvr","discocmr","broca","caboguincho","mangueira"];
 let PQ="",PGK="";
+IMG.pxgen="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#eef2f7"/><circle cx="32" cy="32" r="11" fill="none" stroke="#003869" stroke-width="5"/><g stroke="#003869" stroke-width="6" stroke-linecap="round"><path d="M32 10v7M32 47v7M10 32h7M47 32h7M16.5 16.5l5 5M42.5 42.5l5 5M16.5 47.5l5-5M42.5 21.5l5-5"/></g></svg>');
+function mkPx(cod){const id="px"+cod;if(!BY[id])BY[id]={id,kind:"pec",n:"Peça cód. "+cod,ap:"código informado pelo cliente: a Daxton confere com a CSM",cod,g:"",img:"pxgen",vars:[["a confirmar",cod]],tag:""};return BY[id]}
+cart.forEach(c=>{if(/^px/.test(c.id))mkPx(c.id.slice(2))});
+function codeFind(cod){for(const p of Object.values(BY)){const vi=p.vars?p.vars.findIndex(v=>v[1]===cod):-1;if(vi>=0&&!/^px/.test(p.id))return {p,vi}}return null}
+function pCodes(){const t=document.getElementById("pc_in").value;const out=document.getElementById("pc_out");const seen={};
+ t.split(/[\n,;]+/).forEach(l=>{const m=l.match(/\b(\d{8})\b/);if(!m)return;const q=(l.replace(m[1],"").match(/\b(\d{1,3})\b/)||[])[1];seen[m[1]]=(seen[m[1]]||0)+(+q>0?+q:1)});
+ const cods=Object.keys(seen);if(!cods.length){out.innerHTML=`<div class="err">Não encontramos código. Os códigos CSM têm 8 números, por exemplo 20013144.</div>`;return}
+ let k=0,u=0;cods.forEach(c=>{const f=codeFind(c);let id,vi=0;if(f){id=f.p.id;vi=f.vi;k++}else{id=mkPx(c).id;u++}
+  const v=BY[id].vars[vi];const ex=cart.find(x=>x.id===id&&x.c===v[1]);if(ex)ex.q+=seen[c];else cart.push({id,c:v[1],vn:v[0],n:BY[id].n,q:seen[c]})});
+ save();track("pecas_codigos",{codigos:cods.length,reconhecidos:k,novos:u});
+ out.innerHTML=`<div class="pc-ok"><b>${cods.length} ${cods.length===1?"código adicionado":"códigos adicionados"} à cotação.</b>${u?` ${u} ${u===1?"não está":"não estão"} na nossa lista: a Daxton confere com a CSM e confirma na proposta.`:""} <button class="btn y" onclick="openCart()">Ver cotação</button></div>`;document.getElementById("pc_in").value=""}
+function pFoto(){track("peca_foto");const msg="Olá, Daxton. Preciso identificar uma peça CSM. Vou mandar aqui:\n1. Foto da plaqueta do equipamento (modelo e número de série)\n2. Foto da peça (de perto e de longe)\n3. Quantidade\nCidade:";const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function pRow(p){const inC=cart.some(c=>c.id===p.id);return `<div class="prow"><div><b>${esc(p.n)}</b><span>${esc(p.ap)}</span></div><span class="pcod">${p.cod}</span><button class="add ${inC?"in":""}" onclick="quickAdd('${p.id}')">${inC?"✓":"+ Cotação"}</button></div>`}
 function pFilter(){const q=PQ.trim().toLowerCase();return PEC.filter(p=>(!PGK||p.g===PGK)&&(!q||q.split(/\s+/).every(w=>(p.n+" "+p.ap+" "+p.cod+" "+PG.find(g=>g.k===p.g).t).toLowerCase().includes(w))))}
 function pList(){if(!PGK&&!PQ.trim())return `<div class="pgg">${PG.map(g=>`<button class="pgc" onclick="PGK='${g.k}';go('pecas',true)"><img src="${IMG[g.img]}" alt=""><b>${g.t}</b><span>${g.l.length} peças</span></button>`).join("")}</div>`;const l=pFilter();if(!l.length)return `<div class="note">Nenhuma peça com esse filtro. Use o formulário abaixo: a Daxton localiza a peça com a CSM.</div>`;
@@ -1522,7 +1537,15 @@ function pReq(){const g=i=>document.getElementById(i).value.trim();if(!g("pr_eq"
  track("peca_nao_encontrada",{equipamento:g("pr_eq")});const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function vPecas(){
  return `<div class="crumb"><a href="#inicio">Início</a> / Peças de reposição</div>
- <div class="hero"><h1>Peças de reposição CSM</h1><p>Peças originais com o código do catálogo CSM 2026. Encontre pelo equipamento, nome ou código e monte a lista.</p></div>
+ <div class="hero"><h1>Peças de reposição CSM</h1><p>Peças originais CSM com a Daxton: três jeitos de pedir. A peça entra na mesma cotação dos seus equipamentos, com condição para CNPJ.</p></div>
+ <div class="pway">
+  <a class="pw" href="#plista" onclick="event.preventDefault();document.getElementById('pq_in').focus();document.getElementById('pq_in').scrollIntoView({behavior:'smooth',block:'center'})"><span class="pwn">1</span><b>Procure na lista</b><span>Pelo equipamento, nome ou código.</span></a>
+  <a class="pw" href="#pcodes" onclick="event.preventDefault();document.getElementById('pc_in').focus();document.getElementById('pcodes').scrollIntoView({behavior:'smooth',block:'center'})"><span class="pwn">2</span><b>Já tem o código?</b><span>Cole um ou vários e mande para a cotação.</span></a>
+  <a class="pw" href="#" onclick="event.preventDefault();pFoto()"><span class="pwn">3</span><b>Não sabe o código?</b><span>Mande a foto da peça e da plaqueta. A Daxton identifica.</span></a>
+ </div>
+ <div class="cstep" id="pcodes"><b class="sth"><i>2</i>Cole os códigos das peças</b><p style="margin:2px 0 8px;color:var(--sec);font-size:14px">Um por linha. Para mais de uma unidade, escreva a quantidade depois do código, por exemplo: <b>20013144 3</b>.</p>
+  <textarea id="pc_in" rows="3" placeholder="20013144&#10;20010912 2"></textarea><div class="pc-act"><button class="btn y" onclick="pCodes()">Adicionar à cotação</button></div><div id="pc_out"></div></div>
+ <h2 class="sh" id="plista">Procure na lista</h2>
  <div class="psearch"><input id="pq_in" value="${esc(PQ)}" placeholder="Ex.: sanfona, correia A-47, 20013144" oninput="PQ=this.value;document.getElementById('plist').innerHTML=pList()"></div>
  <div class="chiprow" style="${PGK||PQ.trim()?"":"display:none"}"><button class="chip ${!PGK?"on":""}" onclick="PGK='';PQ='';go('pecas',true)">Todas</button>${PG.map(g=>`<button class="chip ${PGK===g.k?"on":""}" onclick="PGK='${g.k}';go('pecas',true)">${g.t}</button>`).join("")}</div>
  <div id="plist">${pList()}</div>
