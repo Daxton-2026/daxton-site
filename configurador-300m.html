@@ -571,6 +571,12 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 }
 @media (max-width:700px){.tblwrap table th:first-child,.tblwrap table td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);white-space:nowrap;box-shadow:1px 0 0 var(--line)}.tblwrap table th:first-child{z-index:2}.tbl-hint{display:block!important}}
 .tbl-hint{display:none;font-size:12.5px;color:#5b6b7f;margin:6px 2px}
+.fold-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #003869;color:#003869;font:inherit;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.fold-btn:hover{background:#eef3f9}.fold-btn i{font-style:normal;display:inline-block;transition:transform .2s}.fold-btn[aria-expanded="true"] i{transform:rotate(180deg)}
+.fold-body[hidden]{display:none!important}
+section.folded{padding-bottom:28px!important}
+.fold-intro{margin:34px 0 6px;padding:14px 18px;border-radius:10px;background:#f3f6fa;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.fold-intro b{color:var(--accent,#003869);font-size:17px}.fold-intro span{color:#5b6b7f;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -2279,6 +2285,33 @@ setModo(/[?&]modo=ger/.test(location.search)?'ger':'elev');
   function sched(){ clearTimeout(t); t=setTimeout(fit,40); }
   new MutationObserver(sched).observe(el,{childList:true,subtree:true,characterData:true});
   window.addEventListener('resize',sched); sched();
+})();
+</script>
+
+<script>
+/* Seções de consulta recolhidas por padrão (reteste 09/12): o cálculo, a ficha e "o que não faz" ficam sempre abertos */
+(function(){
+  var IDS=['tabelas','metodo','designacao','interp','verificar','pedido'];
+  var secs=IDS.map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if(!secs.length)return;
+  function set(sec,open){var b=sec.querySelector('.fold-btn'),bd=sec.querySelector('.fold-body');if(!b||!bd)return;bd.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.querySelector('span').textContent=open?'Recolher':'Ver mais';sec.classList.toggle('folded',!open)}
+  secs.forEach(function(sec){
+    var head=sec.querySelector('.sec-h');if(!head)return;
+    var body=document.createElement('div');body.className='fold-body';body.id=sec.id+'-corpo';
+    while(head.nextSibling)body.appendChild(head.nextSibling);
+    sec.appendChild(body);
+    var b=document.createElement('button');b.type='button';b.className='fold-btn';b.setAttribute('aria-controls',body.id);b.innerHTML='<span>Ver mais</span> <i>&#9662;</i>';
+    b.addEventListener('click',function(){set(sec,body.hidden);if(window.dataLayer)dataLayer.push({event:'cfg_vermais',secao:sec.id,aberto:!body.hidden})});
+    head.appendChild(b);set(sec,false);
+  });
+  var intro=document.createElement('div');intro.className='fold-intro';
+  intro.innerHTML='<div><b>Para quem quer entender o cálculo</b><br><span>Tabelas do catálogo, método e verificações. Abra só o que precisar.</span></div><button type="button" class="fold-btn" id="fold-all" aria-expanded="false"><span>Abrir tudo</span> <i>&#9662;</i></button>';
+  secs[0].parentNode.insertBefore(intro,secs[0]);
+  var all=document.getElementById('fold-all');
+  all.addEventListener('click',function(){var open=all.getAttribute('aria-expanded')!=='true';secs.forEach(function(x){set(x,open)});all.setAttribute('aria-expanded',open?'true':'false');all.querySelector('span').textContent=open?'Recolher tudo':'Abrir tudo'});
+  function openFor(hash){if(!hash)return;var t=document.getElementById(hash.slice(1));if(!t)return;var sec=t.closest&&t.closest('section');if(sec&&IDS.indexOf(sec.id)>=0)set(sec,true)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openFor(a.getAttribute('href'))},true);
+  window.addEventListener('hashchange',function(){openFor(location.hash)});openFor(location.hash);
 })();
 </script>
 </body>
