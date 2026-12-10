@@ -18,8 +18,8 @@ daxton-deploy/
   public/                                  OPERAÇÃO (publicado)
     index.html                             home Daxton (/)
     transversal-links.html                 /links
-    daxton-logo.png  video-daxton.*  home-hero-*  bonfiglioli-logo*.png
-    marcas/  produtos/                     imagens (caminho público fixo: /marcas/..., /produtos/...)
+    daxton-logo.png  daxton-home-hero.jpg  video-daxton.*  home-hero-*
+    marcas/bonfiglioli/  marcas/csm/        imagens por marca (/marcas/<marca>/...); produtos/ = Real Escadas
     industria/bonfiglioli/                 industria-bonfiglioli-pagina.html + 4 configuradores
     varejo/csm/                            varejo-csm-pagina.html + varejo-csm-catalogo-2026.pdf
     real-escadas.html + produtos/ + hero + catálogo   (Real Escadas: parada, nomes antigos de propósito)

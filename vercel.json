@@ -88,6 +88,146 @@
       "source": "/configurador-guinchos.html",
       "destination": "/configurador-guinchos",
       "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-aplicacao-alimentos.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-aplicacao-alimentos.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-aplicacao-embalagem.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-aplicacao-embalagem.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-aplicacao-madeira.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-aplicacao-madeira.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-aplicacao-reciclagem.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-aplicacao-reciclagem.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-inversor.png",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-inversor.png",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-linha-produtos.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-linha-produtos.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-motorredutor-coaxial.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-motorredutor-coaxial.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-motorredutor-conico.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-motorredutor-conico.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-motorredutor-eixos-paralelos.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-motorredutor-eixos-paralelos.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-motorredutor-monoestagio.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-motorredutor-monoestagio.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-motorredutor-sem-fim-vf.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-motorredutor-sem-fim-vf.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-motorredutor-sem-fim-w.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-motorredutor-sem-fim-w.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-porta-industria.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-porta-industria.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-redutor-planetario.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-redutor-planetario.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/bonfiglioli-suporte-tecnico.jpg",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-suporte-tecnico.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-argamassadeira.jpg",
+      "destination": "/marcas/csm/csm-argamassadeira.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-betoneira-izi.jpg",
+      "destination": "/marcas/csm/csm-betoneira-izi.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-compactador-solo.jpg",
+      "destination": "/marcas/csm/csm-compactador-solo.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-gerador-gmr10000.jpg",
+      "destination": "/marcas/csm/csm-gerador-gmr10000.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-gerador-gmx8000.jpg",
+      "destination": "/marcas/csm/csm-gerador-gmx8000.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-hero.jpg",
+      "destination": "/marcas/csm/csm-hero.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-lavadora-alta-pressao.jpg",
+      "destination": "/marcas/csm/csm-lavadora-alta-pressao.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-projetora-koine4.jpg",
+      "destination": "/marcas/csm/csm-projetora-koine4.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-rental-force.jpg",
+      "destination": "/marcas/csm/csm-rental-force.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/csm-triturador-entulho.jpg",
+      "destination": "/marcas/csm/csm-triturador-entulho.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/daxton-home-hero.jpg",
+      "destination": "/daxton-home-hero.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/bonfiglioli-logo.png",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-logo.png",
+      "permanent": true
+    },
+    {
+      "source": "/bonfiglioli-logo-nav.png",
+      "destination": "/marcas/bonfiglioli/bonfiglioli-logo-nav.png",
+      "permanent": true
     }
   ]
 }
