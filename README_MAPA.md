@@ -30,3 +30,7 @@ Imagens: `public/marcas/bonfiglioli/`, `public/marcas/csm/` e `public/marcas/rea
 ## Arquivo (`_arquivo/`, não publicado)
 
 `industria-bonfiglioli-configuradores-indice.html`: página antiga de índice dos configuradores; o redirect `/configuradores` → `/bonfiglioli#ferramenta` a tornou inalcançável.
+
+## Arquivo morto
+
+- `_arquivo/videos-home/`: vídeo antigo da home (jun/2026) e vídeo novo (out/2026, usado só nas branches `app-teste` e `configurador-equivalencia`). Fora do site por decisão de 09/12/2026; para voltar, mover para `public/` e referenciar no `index.html`.
