@@ -6,23 +6,36 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Landing page estática da Daxton (`daxton.com.br` / `www.daxton.com.br`), usada em campanha do Google Ads. Não há framework, build step ou dependências — é HTML/CSS/JS puro servido diretamente pelo Vercel (Framework Preset: "Other").
 
-## Estrutura
+## Estrutura (reorganizada em 09/12/2026)
 
-- `index.html` — home institucional da Daxton: `<head>` com meta tags e a tag do Google Ads, `<style>` inline com todo o CSS, corpo com nav/hero/seção "Quem representamos" (cards das marcas)/diferenciais/setores/contato, e múltiplos blocos `<script>` inline (contador do hero, tracking de conversão, player do vídeo)
-- `real-escadas.html` (servida em `/real-escadas`) e `csm.html` (servida em `/csm`) — páginas dedicadas de cada marca representada, ver "Padrão de página por marca" abaixo
-- `links.html` — página estilo linktree, servida em `/links` via rewrite no `vercel.json`
-- `catalogo-csm-2026.pdf`, `catalogo-real-escadas-2026.pdf`, `video-daxton.mp4`/`.vtt` — assets estáticos referenciados direto no HTML
-- `produtos/` — fotos de produto usadas em `real-escadas.html`
-- `marcas/` — fotos de produto usadas em `csm.html` e nos cards de marca da home (`index.html`)
+Regra: **`public/` = em operação (é o que vai ao ar); desenvolvimento vive em ramos do Git (ver `README_MAPA.md`) e nunca em `public/`.** O Vercel publica só `public/` (`"outputDirectory": "public"` no `vercel.json`).
 
-Não há processo de build: editar os `.html` diretamente é o fluxo normal.
+Padrão de nome dos HTML: `divisao-marca-tipo-nome.html`, minúsculas, sem acento, com hífen. Divisões: `industria`, `varejo`, `transversal`. Tipos: `pagina`, `configurador`, `catalogo`, `app`, `indice`. O status NÃO vai no nome (muda de pasta/ramo, o nome fica). Exceção: `index.html`.
+
+```
+daxton-deploy/
+  CLAUDE.md  vercel.json  README_MAPA.md
+  public/                                  OPERAÇÃO (publicado)
+    index.html                             home Daxton (/)
+    transversal-links.html                 /links
+    daxton-logo.png  video-daxton.*  home-hero-*  bonfiglioli-logo*.png
+    marcas/  produtos/                     imagens (caminho público fixo: /marcas/..., /produtos/...)
+    industria/bonfiglioli/                 industria-bonfiglioli-pagina.html + 4 configuradores
+    varejo/csm/                            varejo-csm-pagina.html + varejo-csm-catalogo-2026.pdf
+    real-escadas.html + produtos/ + hero + catálogo   (Real Escadas: parada, nomes antigos de propósito)
+  _arquivo/                                o que morreu (não publicado)
+```
+
+**URL pública não muda.** Cada URL limpa (`/csm`, `/bonfiglioli`, `/configurador`, ...) é um `rewrite` do `vercel.json` para o arquivo dentro de `public/`. Os endereços antigos com `.html` têm `redirect` permanente. Ao mover ou renomear um HTML, atualizar o `rewrite` e conferir todas as URLs antes de publicar. Referências a imagens dentro dos HTML são **absolutas** (`/marcas/...`), para funcionar tanto pela URL limpa quanto pelo caminho do arquivo.
+
+Páginas de marca: `varejo-csm-pagina.html` (`/csm`), `industria-bonfiglioli-pagina.html` (`/bonfiglioli`), `real-escadas.html` (`/real-escadas`). Não há build step: editar os `.html` diretamente é o fluxo normal.
 
 ## Padrão de página por marca representada
 
 Cada marca que a Daxton representa (hoje: Real Escadas, CSM) tem direito a:
 1. Um card na seção "Quem representamos" da home (`index.html`, `id="marcas"`), com foto de produto real (não logo) e link direto pra página própria — nunca `onclick="activateTab(...)"` fazendo scroll na própria home.
 2. Uma página dedicada (`<marca>.html`) espelhando a estrutura do `real-escadas.html`: nav com logo/botão "Home" voltando pra `/`, hero (headline + `hero-img-col` com imagem grande de portfólio), tira de diferenciais rápidos, seção de canais em abas (`produtos-tabs` + `tab-panel`, controlada por `activateTab(id)` no JS), seção "Por que a marca", cobertura em SC, processo de venda, formulário de lead (`#contato`) e footer.
-3. Uma entrada em `vercel.json` (`rewrites`) mapeando `/marca` → `/marca.html`.
+3. Uma entrada em `vercel.json` (`rewrites`) mapeando `/marca` → `/<divisao>/<marca>/<divisao>-<marca>-pagina.html` (dentro de `public/`).
 
 Ao copiar `real-escadas.html` como base pra uma marca nova, usar edição por PowerShell/linha (não o Edit tool direto) pra qualquer linha com imagem embutida em base64 — ver seção de gotchas técnicos.
 
@@ -41,10 +54,11 @@ Ao escrever/revisar texto de produto CSM, conferir contra o site oficial **csmeq
 - Repositório GitHub: `Daxton-2026/daxton-site`, branch de produção `main`
 - Projeto Vercel: `carlos-sguario-s-projects/daxton-deploy`
 - Fluxo normal: commit + `git push origin main` → Vercel builda automaticamente e promove para o domínio customizado sozinho
+- Desenvolvimento em ramo próprio (cada push gera um endereço de teste do Vercel); só entra no `main` depois de testado. Ramos abertos e o que cada um é: `README_MAPA.md`
 
 **Gotcha já resolvido (2026-06-30):** o projeto tinha `autoAssignCustomDomains: false` nas configurações do Vercel — todo push gerava um deploy "Ready" mas o domínio customizado não era promovido automaticamente, ficando preso numa versão antiga até alguém rodar `vercel alias set <deployment-url> daxton.com.br` manualmente. Já foi corrigido (ativado via API). Se voltar a acontecer (domínio servindo versão desatualizada mesmo após push), primeiro suspeitar dessa configuração antes de qualquer outra coisa.
 
-**Gotcha em aberto (desde 2026-07-15) — `.git` dentro do iCloud Drive corrompe:** este repositório local vive em `C:\Users\Carlos\iCloudDrive\...\daxton-deploy`, uma pasta sincronizada pelo iCloud Drive. O iCloud não lida bem com a estrutura interna do `.git` (muitos arquivos pequenos, mmap, append atômico) e periodicamente corrompe arquivos como `HEAD`, `config`, `info/exclude`, `logs/*`, chegando a bloquear `git push` com `fatal: mmap failed`. Workaround usado: clonar o repo fresco pra um caminho local fora do iCloud (`C:\Users\Carlos\git-local\daxton-site-fresh`), copiar os arquivos alterados por cima, commitar/pushar de lá. **Correção definitiva planejada (ainda não aplicada):** mover o `.git` pra fora do iCloud permanentemente e deixar um arquivo `.git` apontador (`gitdir: ...`) no lugar, mantendo os arquivos de trabalho no iCloud normalmente. Antes de investigar qualquer outro problema de git nesse repo, checar se esse já foi corrigido (ver se `.git` é pasta ou arquivo apontador).
+**Resolvido (set/2026):** o repositório saiu do iCloud e vive em `C:\Users\Carlos\Daxton\Landing_Page\daxton-deploy`, fora de qualquer pasta sincronizada, com `.git` como pasta normal. Não colocar este repositório em OneDrive/iCloud: a sincronização corrompe o `.git`.
 
 ## Tag do Google Ads
 
@@ -57,5 +71,5 @@ Ao escrever/revisar texto de produto CSM, conferir contra o site oficial **csmeq
 ## Gotchas técnicos
 
 - **Linhas com imagem base64 embutida** (comuns em `index.html`) travam o Read/Edit tool padrão por excesso de tokens. Usar PowerShell (`[System.IO.File]::ReadAllLines`/`WriteAllLines`, `UTF8Encoding($false)`) pra editar por número de linha sem carregar o conteúdo da linha gigante no contexto; ou `Grep` com `-A`/`-B` pequenos pra inspecionar a vizinhança sem tocar na linha em si.
-- **Teste local**: `npx --yes serve -l 8532 .` na raiz do repo, depois `taskkill //F //IM node.exe` pra derrubar. As páginas com abas (`produtos-tabs`) e animações `fade-up` só ficam com opacidade cheia depois de entrar no viewport — se um screenshot vier "apagado", rolar de novo ou dar `location.reload(true)` e aguardar.
+- **Teste local**: `npx --yes serve -l 8532 public` (o `serve` não aplica os `rewrites` do `vercel.json`: abrir pelo caminho do arquivo, ex. `/varejo/csm/varejo-csm-pagina.html`), depois `taskkill //F //IM node.exe` pra derrubar. As páginas com abas (`produtos-tabs`) e animações `fade-up` só ficam com opacidade cheia depois de entrar no viewport — se um screenshot vier "apagado", rolar de novo ou dar `location.reload(true)` e aguardar.
 - **Mobile**: pra testar breakpoints sem depender do `resize_window` (que não afeta o viewport de captura nesse ambiente), injetar um `<iframe>` de largura fixa via `javascript_tool` apontando pra `localhost:8532` e screenshotar o iframe.

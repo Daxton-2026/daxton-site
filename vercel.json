@@ -1,8 +1,9 @@
 {
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/links",
-      "destination": "/links.html"
+      "destination": "/transversal-links.html"
     },
     {
       "source": "/real-escadas",
@@ -10,27 +11,31 @@
     },
     {
       "source": "/csm",
-      "destination": "/csm.html"
+      "destination": "/varejo/csm/varejo-csm-pagina.html"
     },
     {
       "source": "/bonfiglioli",
-      "destination": "/bonfiglioli.html"
+      "destination": "/industria/bonfiglioli/industria-bonfiglioli-pagina.html"
     },
     {
       "source": "/configurador",
-      "destination": "/configurador-300m.html"
+      "destination": "/industria/bonfiglioli/industria-bonfiglioli-configurador-300m.html"
     },
     {
       "source": "/configurador-acf",
-      "destination": "/configurador-acf.html"
+      "destination": "/industria/bonfiglioli/industria-bonfiglioli-configurador-acf.html"
     },
     {
       "source": "/configurador-vfw",
-      "destination": "/configurador-vfw.html"
+      "destination": "/industria/bonfiglioli/industria-bonfiglioli-configurador-vfw.html"
     },
     {
       "source": "/configurador-guinchos",
-      "destination": "/configurador-guinchos.html"
+      "destination": "/industria/bonfiglioli/industria-bonfiglioli-configurador-guinchos.html"
+    },
+    {
+      "source": "/catalogo-csm-2026.pdf",
+      "destination": "/varejo/csm/varejo-csm-catalogo-2026.pdf"
     }
   ],
   "redirects": [
@@ -47,6 +52,41 @@
     {
       "source": "/index.html.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/bonfiglioli.html",
+      "destination": "/bonfiglioli",
+      "permanent": true
+    },
+    {
+      "source": "/csm.html",
+      "destination": "/csm",
+      "permanent": true
+    },
+    {
+      "source": "/links.html",
+      "destination": "/links",
+      "permanent": true
+    },
+    {
+      "source": "/configurador-300m.html",
+      "destination": "/configurador",
+      "permanent": true
+    },
+    {
+      "source": "/configurador-acf.html",
+      "destination": "/configurador-acf",
+      "permanent": true
+    },
+    {
+      "source": "/configurador-vfw.html",
+      "destination": "/configurador-vfw",
+      "permanent": true
+    },
+    {
+      "source": "/configurador-guinchos.html",
+      "destination": "/configurador-guinchos",
       "permanent": true
     }
   ]
