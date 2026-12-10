@@ -22,7 +22,7 @@ daxton-deploy/
     marcas/bonfiglioli/  marcas/csm/  marcas/real-escadas/   imagens, uma pasta por marca (/marcas/<marca>/...)
     industria/bonfiglioli/                 industria-bonfiglioli-pagina.html + 4 configuradores
     varejo/csm/                            varejo-csm-pagina.html + varejo-csm-catalogo-2026.pdf
-    real-escadas.html + produtos/ + hero + catálogo   (Real Escadas: parada, nomes antigos de propósito)
+    real-escadas.html + marcas/real-escadas/ + hero + catálogo   (Real Escadas: parada, nomes antigos de propósito)
   _arquivo/                                o que morreu (não publicado)
 ```
 
@@ -42,7 +42,7 @@ Ao copiar `real-escadas.html` como base pra uma marca nova, usar edição por Po
 ### Fotos de produto
 
 - Fonte principal: pasta compartilhada do Google Drive `!_PRODUTOS_GERAL` (pedir o link ao Daxton se não tiver — cada categoria de produto tem sua própria subpasta, ex: `BETONEIRAS`, `GERADORES`, `ARGAMASSADEIRA`). Navegar, abrir a foto, baixar (vai pra `C:\Users\Carlos\Downloads`), depois redimensionar.
-- Padrão de redimensionamento: PowerShell + `System.Drawing`, resize pra ~700px de largura, salvar como JPEG qualidade 85, destino `marcas/` ou `produtos/` com nome descritivo (`csm-<produto>.jpg`). Preferir fotos com fundo branco/neutro já cortado (a maioria dos arquivos do Drive já vem assim).
+- Padrão de redimensionamento: PowerShell + `System.Drawing`, resize pra ~700px de largura, salvar como JPEG qualidade 85, destino `marcas/<marca>/` com nome descritivo (`csm-<produto>.jpg`). Preferir fotos com fundo branco/neutro já cortado (a maioria dos arquivos do Drive já vem assim).
 - Card pequeno (~150px) não aguenta foto com fundo complexo/lifestyle — nesses casos usar o corte de catálogo, não a foto de contexto.
 
 ### Copy de produto
