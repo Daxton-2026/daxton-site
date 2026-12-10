@@ -2,7 +2,7 @@
 
 Atualizado em 09/12/2026. Regra: **`public/` = em operação (publicado). Desenvolvimento = ramo do Git, com endereço de teste do Vercel.**
 Padrão de nome: `divisao-marca-tipo-nome.html`. Status fica na pasta/ramo, não no nome.
-Imagens: `public/marcas/bonfiglioli/` e `public/marcas/csm/` (uma pasta por marca). Os endereços antigos de imagem têm redirect permanente.
+Imagens: `public/marcas/bonfiglioli/`, `public/marcas/csm/` e `public/marcas/real-escadas/` (uma pasta por marca). Os endereços antigos de imagem têm redirect permanente.
 
 ## Em operação (`public/`)
 

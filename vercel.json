@@ -228,6 +228,46 @@
       "source": "/bonfiglioli-logo-nav.png",
       "destination": "/marcas/bonfiglioli/bonfiglioli-logo-nav.png",
       "permanent": true
+    },
+    {
+      "source": "/produtos/articulada-13em1.jpg",
+      "destination": "/marcas/real-escadas/articulada-13em1.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/banqueta-3-degraus.jpg",
+      "destination": "/marcas/real-escadas/banqueta-3-degraus.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/domestica-6-degraus.jpg",
+      "destination": "/marcas/real-escadas/domestica-6-degraus.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/encosto-paralela-8-degraus.jpg",
+      "destination": "/marcas/real-escadas/encosto-paralela-8-degraus.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/extensivel-ex08.jpg",
+      "destination": "/marcas/real-escadas/extensivel-ex08.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/plataforma-250kg.jpg",
+      "destination": "/marcas/real-escadas/plataforma-250kg.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/plataforma-nr12.jpg",
+      "destination": "/marcas/real-escadas/plataforma-nr12.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/produtos/regua-pedreiro-varal.jpg",
+      "destination": "/marcas/real-escadas/regua-pedreiro-varal.jpg",
+      "permanent": true
     }
   ]
 }

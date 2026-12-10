@@ -19,7 +19,7 @@ daxton-deploy/
     index.html                             home Daxton (/)
     transversal-links.html                 /links
     daxton-logo.png  daxton-home-hero.jpg  video-daxton.*  home-hero-*
-    marcas/bonfiglioli/  marcas/csm/        imagens por marca (/marcas/<marca>/...); produtos/ = Real Escadas
+    marcas/bonfiglioli/  marcas/csm/  marcas/real-escadas/   imagens, uma pasta por marca (/marcas/<marca>/...)
     industria/bonfiglioli/                 industria-bonfiglioli-pagina.html + 4 configuradores
     varejo/csm/                            varejo-csm-pagina.html + varejo-csm-catalogo-2026.pdf
     real-escadas.html + produtos/ + hero + catálogo   (Real Escadas: parada, nomes antigos de propósito)
